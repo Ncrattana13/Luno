@@ -1,28 +1,40 @@
 import '../../App.css'
-import catImage from '../../img/cat-nobg.png';
-import catClock from '../../img/cat-clock.png';
-import catBrag from '../../img/cat-brag.png';
-import { useHistory } from "react-router-dom";
 import CatCard from './CatCard/CatCard'
-import LuNo from '../../img/LuNo.jpg'
+import LuNo from '../../img/Luno.JPG'
 import { useState, useEffect} from 'react';
-import catWorkout from "../../img/workout.png"
-import catRecipe from '../../img/cat-recipe.png';
-import { addCat, handleFav } from './BragBoard.helpers';
+import { addCat, handleFav, resizeImage } from './BragBoard.helpers';
 import { Camera } from 'lucide-react';
-import LeftNav from "../../components/LeftNav";
+import LocationInput from './LocationInput/LocationInput';
+
+// Cats saved before locations included the state ("Portland" → "Portland, Oregon").
+const CITY_STATES = {
+    'portland': 'Portland, Oregon',
+    'beaverton': 'Beaverton, Oregon',
+    'hillsboro': 'Hillsboro, Oregon',
+    'salem': 'Salem, Oregon',
+    'gresham': 'Gresham, Oregon',
+    'tigard': 'Tigard, Oregon',
+    'lake oswego': 'Lake Oswego, Oregon',
+    'vancouver': 'Vancouver, Washington',
+    'wilsonville': 'Wilsonville, Oregon',
+};
+
+const addStateToLocations = (cats) =>
+    cats.map((cat) => {
+        const withState = CITY_STATES[cat.location?.trim().toLowerCase()];
+        return withState ? { ...cat, location: withState } : cat;
+    });
 
 function BragBoard(){
-    const history = useHistory();
     const [cats, setCats] = useState(() => {
         const saved = localStorage.getItem("cats");
-        return saved ? JSON.parse(saved) : [
+        return saved ? addStateToLocations(JSON.parse(saved)) : [
             {
             id: 1,
             name: "Uno",
             age: 3,
             description: "Cute and playful",
-            location: "Portland",
+            location: "Portland, Oregon",
             fav: false,
             },
 
@@ -32,7 +44,7 @@ function BragBoard(){
             age: 4,
             description: "Quiet and sweet",
             pic: LuNo,
-            location: "Beaverton",
+            location: "Beaverton, Oregon",
             fav: false,
             },
 
@@ -41,7 +53,7 @@ function BragBoard(){
             name: "Milo",
             age: 2,
             description: "Loves to sleep",
-            location: "Hillsboro",
+            location: "Hillsboro, Oregon",
             fav: false,
             },
 
@@ -50,7 +62,7 @@ function BragBoard(){
             name: "Nala",
             age: 5,
             description: "Friendly and curious",
-            location: "Salem",
+            location: "Salem, Oregon",
             fav: false,
             },
 
@@ -59,7 +71,7 @@ function BragBoard(){
             name: "Leo",
             age: 1,
             description: "Very energetic",
-            location: "Gresham",
+            location: "Gresham, Oregon",
             fav: false,
             },
 
@@ -68,7 +80,7 @@ function BragBoard(){
             name: "Coco",
             age: 6,
             description: "Calm and cuddly",
-            location: "Tigard",
+            location: "Tigard, Oregon",
             fav: false,
             },
 
@@ -77,7 +89,7 @@ function BragBoard(){
             name: "Mochi",
             age: 3,
             description: "Loves treats",
-            location: "Lake Oswego",
+            location: "Lake Oswego, Oregon",
             fav: false,
             },
 
@@ -86,7 +98,7 @@ function BragBoard(){
             name: "Simba",
             age: 7,
             description: "Gentle and relaxed",
-            location: "Vancouver",
+            location: "Vancouver, Washington",
             fav: false,
             },
 
@@ -95,7 +107,7 @@ function BragBoard(){
             name: "Oreo",
             age: 2,
             description: "Black and white troublemaker",
-            location: "Portland",
+            location: "Portland, Oregon",
             fav: false,
             },
 
@@ -104,7 +116,7 @@ function BragBoard(){
             name: "Pepper",
             age: 4,
             description: "Shy but loving",
-            location: "Wilsonville",
+            location: "Wilsonville, Oregon",
             fav: false,
             },
     ]});  
@@ -113,8 +125,15 @@ function BragBoard(){
 
     const [showFav, setShowFav] = useState(false);
 
+    const [storageError, setStorageError] = useState('');
+
     useEffect(() => {
-        localStorage.setItem("cats", JSON. stringify(cats));
+        try {
+            localStorage.setItem("cats", JSON.stringify(cats));
+            setStorageError('');
+        } catch {
+            setStorageError("Browser storage is full, so the newest changes won't be kept after a reload. Remove a cat to free space.");
+        }
     }, [cats]);
 
     const [sortLocation, setSortLocation] = useState('');
@@ -134,30 +153,43 @@ function BragBoard(){
     const [age, setAge] = useState('');
     const [description, setDescription] = useState('');
     const [location, setLocation] = useState('');
+    const [pic, setPic] = useState('');
+    const [picError, setPicError] = useState('');
+    const [picLoading, setPicLoading] = useState(false);
 
-    const handleSubmit = (event) => {
-        event.preventDefault();
-        addCat(name, Number(age), description, location, cats, setCats);
+    const handlePicChange = async (event) => {
+        const file = event.target.files[0];
+        if (!file) return;
+        setPicError('');
+        setPicLoading(true);
+        try {
+            setPic(await resizeImage(file));
+        } catch (error) {
+            setPic('');
+            setPicError(error.message);
+        } finally {
+            setPicLoading(false);
+        }
+    };
+
+    const closeAddModal = () => {
         setName('');
         setAge('');
         setDescription('');
         setLocation('');
+        setPic('');
+        setPicError('');
         setShowAddModal(false);
+    };
 
+    const handleSubmit = (event) => {
+        event.preventDefault();
+        addCat(name, Number(age), description, location, pic, cats, setCats);
+        closeAddModal();
     };
       
     return (
         <>
-            <LeftNav
-                icon={catBrag}
-                buttons={[
-                    { label: "Timer", icon: catClock, onClick: () => history.push("/test-timer") },
-                    { label: "Board", icon: catBrag, selected: true },
-                    { label: "Calories Tracker", icon: catWorkout, onClick: () => history.push("/cal-tracker") },
-                    { label: "Watch List", icon: catImage, onClick: () => history.push("/watch-list") },
-                    { label: "Meal Idea", icon: catRecipe, onClick: () => history.push("/meal-idea") },
-                ]}
-            />
             <div className='right-container'>
                 <div className='right-container-header'> 
                     <h2 style={{padding: '5px', color:'var(--dark-blue)'}}> 
@@ -166,6 +198,8 @@ function BragBoard(){
                     <button style={{width:'fit-content'}} onClick={() => setShowFav(!showFav)}>
                         {showFav ? 'Show All' : 'Favorites'}
                     </button>
+
+                {storageError && <p className='photo-error'>{storageError}</p>}
 
                 {sortLocation && ( 
                     <div style={{display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '50px'}}>
@@ -196,9 +230,16 @@ function BragBoard(){
                     )}
                     
                     {showAddModal && (
-                        <div className='modal-background' onClick={() => setShowAddModal(false)}>
+                        <div className='modal-background' onClick={closeAddModal}>
                             <div className='modal-content' onClick={(event) => event.stopPropagation()}>
                                 <form onSubmit={handleSubmit}>
+                                    <label className='photo-picker'>
+                                        {pic
+                                            ? <img src={pic} alt='Preview of the uploaded cat' />
+                                            : <span><Camera size={28} aria-hidden='true' />{picLoading ? 'Loading…' : 'Add a photo'}</span>}
+                                        <input type='file' accept='image/*' onChange={handlePicChange} />
+                                    </label>
+                                    {picError && <p className='photo-error'>{picError}</p>}
                                     <input
                                         type='text'
                                         placeholder='Name'
@@ -218,15 +259,13 @@ function BragBoard(){
                                         value={description}
                                         onChange={(event) => setDescription(event.target.value)}
                                     />
-                                    <input
-                                        type='text'
-                                        placeholder='Location'
+                                    <LocationInput
                                         value={location}
-                                        onChange={(event) => setLocation(event.target.value)}
+                                        onChange={setLocation}
                                         required
                                     />
-                                    <button type='submit'>Add cat</button>
-                                    <button type='button' onClick={() => setShowAddModal(false)}>Cancel</button>
+                                    <button type='submit' disabled={picLoading}>Add cat</button>
+                                    <button type='button' onClick={closeAddModal}>Cancel</button>
                                 </form>
                             </div>
                         </div>

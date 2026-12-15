@@ -108,3 +108,41 @@
     transform: translateY(-5px);
     box-shadow: var(--shadow-lg);
 }
+/* Card with no photo */
+.card-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 150px;
+    height: 180px;
+    margin: 25px auto 10px;
+    background-color: #eef2ec;
+    border: 1px dashed var(--line);
+    border-radius: var(--radius-sm);
+    color: var(--muted);
+}
+
+/* Photo picker in the add-cat form */
+.photo-picker {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 12px;
+    border: 2px dashed #c9d3c8;
+    border-radius: var(--radius-md);
+    background: #f7f8f5;
+    color: var(--muted);
+    font-size: 13px;
+    cursor: pointer;
+    overflow: hidden;
+}
+.photo-picker:hover { border-color: var(--dark-blue); }
+.photo-picker span { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.photo-picker img { width: 100%; height: 100%; object-fit: cover; }
+.photo-picker input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.photo-picker:focus-within { outline: 2px solid var(--dark-blue); outline-offset: 2px; }
+
+.photo-error { margin: 0 0 10px; color: #a3332b; font-size: 13px; }

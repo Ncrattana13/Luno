@@ -1,12 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import dayjs from "dayjs";
-import catImage from '../../img/cat-nobg.png';
-import catClock from '../../img/cat-clock.png';
-import catBrag from '../../img/cat-brag.png';
-import catWorkout from '../../img/workout.png';
-import catRecipe from '../../img/cat-recipe.png';
-import { useHistory } from "react-router-dom";
-import LeftNav from "../../components/LeftNav";
 import MiniCalendar from "./MiniCalendar";
 import "./WatchList.css";
 
@@ -20,7 +13,6 @@ const POSTER_CACHE_KEY = "posterCache";
 const SEARCH_RESULT_CAP = 35;
 
 function WatchList(){
-    const history = useHistory();
     const [selectedDate, setSelectedDate] = useState(dayjs());
 
     const [watchList, setWatchList] = useState(() => {
@@ -227,16 +219,6 @@ function WatchList(){
 
     return (
         <>
-            <LeftNav
-                icon={catImage}
-                buttons={[
-                    { label: "Timer", icon: catClock, onClick: () => history.push("/test-timer") },
-                    { label: "Board", icon: catBrag, onClick: () => history.push("/brag-board") },
-                    { label: "Calories Tracker", icon: catWorkout, onClick: () => history.push("/cal-tracker") },
-                    { label: "Watch List", icon: catImage, selected: true },
-                    { label: "Meal Idea", icon: catRecipe, onClick: () => history.push("/meal-idea") },
-                ]}
-            />
 
             <div className='right-container'>
                 <div className="watch-list-date-row">

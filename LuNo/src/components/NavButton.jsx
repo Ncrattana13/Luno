@@ -1,13 +1,12 @@
-function NavButton({ label, icon, onClick, selected, wrap }) {
+function NavButton({ label, icon, onClick, selected }) {
     const button = (
         <button onClick={onClick}>
             <span>{label}</span>
-            <img src={icon} />
+            <img src={icon} alt="" />
         </button>
     );
 
     if (selected) return <div className="select-button">{button}</div>;
-    if (wrap) return <div>{button}</div>;
     return button;
 }
 

@@ -1,0 +1,62 @@
+/* Location field with Open-Meteo suggestions (add-cat form) */
+.location-input {
+    position: relative;
+    display: inline-block;
+    text-align: left;
+}
+
+.location-input-status {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 12px;
+    pointer-events: none;
+}
+
+.location-input-list {
+    position: absolute;
+    z-index: 10;
+    top: calc(100% + 4px);
+    left: 0;
+    min-width: 100%;
+    width: max-content;
+    max-width: 320px;
+    max-height: 240px;
+    margin: 0;
+    padding: 4px;
+    overflow-y: auto;
+    list-style: none;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-lg);
+}
+
+.location-input-list li {
+    display: flex;
+    flex-direction: column;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.location-input-list li span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.location-input-list li.active {
+    background: #eef2ec;
+}
+
+.location-input-list .location-input-empty {
+    color: var(--muted);
+    font-size: 13px;
+    cursor: default;
+}
+
+.location-input .photo-error {
+    margin: 4px 0 0;
+}
