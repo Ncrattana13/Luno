@@ -185,11 +185,6 @@ button:active {
   width: auto;
 }
 
-#timer {
-  flex-direction: column;
-  align-items: center;
-}
-
 #brag {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));

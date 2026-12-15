@@ -1,18 +1,25 @@
 import '../../App.css'
-import LuNo from '../../img/LuNo.jpg'
-function AboutMe(){
+import './AboutMe.css'
+import catsPhoto from '../../img/Luno.JPG'
 
-    return(
-        <div className="me-container">
-            <div>
-                <h2>About Me</h2>
-                <img style={{width: '40%', border:'2px solid var(--orange)', padding: '10px'}} src={LuNo} />
-                <p>Hi</p>
-            </div>
-
-            
+function AboutMe() {
+  return (
+    <main className="about">
+      <section className="about-card">
+        <img className="about-photo" src={catsPhoto} alt="Luna and Uno, the cats behind LuNo" />
+        <div className="about-text">
+          <p className="luno-eyebrow">About Me</p>
+          <h1>Hi, I'm Natcha!</h1>
+          <p className="about-lead">I'm a Computer Science student at Portland State University.</p>
+          <p>
+            LuNo is my personal project inspired by my two cats, <strong>Luna</strong> and <strong>Uno</strong>.
+            I created it as a little space to bring productivity, everyday routines, and things I love
+            together while improving my skills as a developer.
+          </p>
         </div>
-    );
+      </section>
+    </main>
+  );
 }
 
 export default AboutMe

@@ -1,23 +1,15 @@
 import { useEffect, useState } from "react";
 import dayjs from "dayjs";
-import catWorkout from '../../img/workout.png'
 import "../../App.css"
-import catImage from '../../img/cat-nobg.png';
-import catClock from '../../img/cat-clock.png';
-import catBrag from '../../img/cat-brag.png';
-import catRecipe from '../../img/cat-recipe.png';
-import { useHistory } from "react-router-dom";
 import './MealCard/MealCard.css'
 import MealCard from "./MealCard/MealCard";
 import './CalTracker.css'
 import { addConsumed, toggleAddFood, togglePantry, toggleAddBlock } from "./CalTracker.helpers";
-import LeftNav from "../../components/LeftNav";
 import LabeledField from "./components/LabeledField";
 import SelectedIngredientChips from "./components/SelectedIngredientChips";
 import IngredientGrid from "./components/IngredientGrid";
 
 function CalTracker(){
-    const history = useHistory();
     const [activeMeal, setActiveMeal] = useState("");
     const [selectedDate, setSelectedDate] = useState(dayjs());
     const [cal, setCal] = useState(0);
@@ -248,16 +240,6 @@ function CalTracker(){
 
     return (
         <>
-            <LeftNav
-                icon={catWorkout}
-                buttons={[
-                    { label: "Timer", icon: catClock, onClick: () => history.push("/test-timer") },
-                    { label: "Board", icon: catBrag, onClick: () => history.push("/brag-board"), wrap: true },
-                    { label: "Calories Tracker", icon: catWorkout, selected: true },
-                    { label: "Watch List", icon: catImage, onClick: () => history.push("/watch-list") },
-                    { label: "Meal Idea", icon: catRecipe, onClick: () => history.push("/meal-idea") },
-                ]}
-            />
 
             <div className='right-container'>
                 <h2>Date: {selectedDate.format("ddd, MMM DD YYYY")}</h2>

@@ -1,12 +1,5 @@
 import { useState } from "react";
-import { useHistory } from "react-router-dom";
 import dayjs from "dayjs";
-import catImage from '../../img/cat-nobg.png';
-import catClock from '../../img/cat-clock.png';
-import catBrag from '../../img/cat-brag.png';
-import catWorkout from '../../img/workout.png';
-import catRecipe from '../../img/cat-recipe.png';
-import LeftNav from "../../components/LeftNav";
 import { parseIngredients, FindRecipesByIngredients, GetMealDetails, extractIngredients } from "./MealIdea.helpers";
 import "./MealIdea.css";
 
@@ -17,7 +10,6 @@ function isIngredientOnHand(recipeIngredient, haveList) {
 }
 
 function MealIdea() {
-    const history = useHistory();
     const [ingredientInput, setIngredientInput] = useState('');
     const [haveList, setHaveList] = useState([]);
     const [meals, setMeals] = useState([]);
@@ -73,16 +65,6 @@ function MealIdea() {
 
     return (
         <>
-            <LeftNav
-                icon={catRecipe}
-                buttons={[
-                    { label: "Timer", icon: catClock, onClick: () => history.push("/test-timer") },
-                    { label: "Board", icon: catBrag, onClick: () => history.push("/brag-board") },
-                    { label: "Calories Tracker", icon: catWorkout, onClick: () => history.push("/cal-tracker") },
-                    { label: "Watch List", icon: catImage, onClick: () => history.push("/watch-list") },
-                    { label: "Meal Idea", icon: catRecipe, selected: true },
-                ]}
-            />
 
             <div className='right-container'>
                 <div className='right-container-header'>
